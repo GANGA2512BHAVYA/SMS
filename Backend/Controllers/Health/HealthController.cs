@@ -296,17 +296,21 @@ public class HealthController : ControllerBase
     {
         if (_db.Database.IsRelational())
         {
-            await using var tx = await _db.Database.BeginTransactionAsync();
-            try
+            var strategy = _db.Database.CreateExecutionStrategy();
+            await strategy.ExecuteAsync(async () =>
             {
-                await work();
-                await tx.CommitAsync();
-            }
-            catch
-            {
-                await tx.RollbackAsync();
-                throw;
-            }
+                await using var tx = await _db.Database.BeginTransactionAsync();
+                try
+                {
+                    await work();
+                    await tx.CommitAsync();
+                }
+                catch
+                {
+                    await tx.RollbackAsync();
+                    throw;
+                }
+            });
         }
         else
         {
@@ -1174,6 +1178,9 @@ public class HealthController : ControllerBase
                 v.PersonType,
                 v.StudentId,
                 v.StaffId,
+                AdmissionNumber = st?.AdmissionNumber,
+                RollNumber = st?.RollNumber,
+                EmployeeId = sf?.EmployeeId,
                 PatientName = v.PersonType == "Student" ? (st?.StudentName ?? $"Student #{v.StudentId}") : ($"{sf?.FirstName} {sf?.LastName}".Trim()),
                 PatientMeta = v.PersonType == "Student"
                     ? $"{st?.ClassGrade?.ClassName} {st?.ClassSection?.SectionName}".Trim()
@@ -1726,7 +1733,7 @@ public class HealthController : ControllerBase
                             "PrescriptionUploaded",
                             "InApp",
                             "New Prescription Recorded",
-                            $"Dr. {rx.DoctorName} recorded prescription {rx.PrescriptionCode}.",
+                            $"{rx.DoctorName} recorded prescription {rx.PrescriptionCode}.",
                             $"RX:{rx.Id}:v{rx.Version}");
                     }
                 });
@@ -3510,7 +3517,7 @@ public class HealthController : ControllerBase
         {
             var htmlBody = $@"
                 <div style=""font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;padding:20px;border:1px solid #e2e8f0;border-radius:12px;"">
-                    <h2 style=""color:#087bae;margin-top:0;"">Doctor Appointment Scheduled</h2>
+                    <h2 style=""color:#1e293b;margin-top:0;"">Doctor Appointment Scheduled</h2>
                     <p><strong>Patient:</strong> {WebUtility.HtmlEncode(patientName)} ({WebUtility.HtmlEncode(dto.PersonType)})</p>
                     <p><strong>Doctor:</strong> {WebUtility.HtmlEncode(appt.AssignedDoctor)}</p>
                     <p><strong>Scheduled Date:</strong> {WebUtility.HtmlEncode(whenFormatted)}</p>

@@ -1293,6 +1293,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {
           title: "Notices & Calendar",
           items: [
+            { id: "training", label: "Faculty Training", icon: GraduationCap },
             { id: "communication", label: "Communication Hub", icon: Megaphone },
             { id: "events", label: "Events & Holidays", icon: Calendar },
           ],
@@ -1384,9 +1385,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {
           title: "Administration",
           items: [
-            ...(safeRole.includes('librarian') ? [] : [
-              { id: "training", label: "Faculty Training", icon: GraduationCap }
-            ]),
+            { id: "training", label: "Faculty Training", icon: GraduationCap },
             { id: "communication", label: "Communication Hub", icon: Megaphone },
             { id: "health", label: "Health & Wellness", icon: HeartPulse },
             { id: "events", label: "Events & Holidays", icon: Calendar },
