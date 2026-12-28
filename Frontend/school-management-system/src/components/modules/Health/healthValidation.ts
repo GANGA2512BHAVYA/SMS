@@ -129,7 +129,7 @@ export function validateCustomIntervalDays(raw: string, required = true): string
 export function fieldClass(hasError: boolean, base = 'w-full rounded-xl border p-2 text-xs focus:outline-none'): string {
   return `${base} ${
     hasError
-      ? 'border-red-500 bg-red-50/40 focus:border-red-500'
-      : 'border-slate-200 bg-white focus:border-[var(--primary-color)]'
+      ? 'border-red-500 bg-red-50/40 dark:bg-red-950/40 dark:text-white focus:border-red-500'
+      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 dark:text-white dark:placeholder-slate-400 focus:border-[var(--primary-color)]'
   }`;
 }

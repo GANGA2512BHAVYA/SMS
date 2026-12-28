@@ -458,13 +458,18 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
   );
 
   return (
-    <div className="space-y-3.5 animate-in fade-in">
-      {/* Header with Title and Quick Action Buttons */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/60 dark:border-slate-800 pb-2">
-        <div>
-          <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Home className="w-5 h-5 text-sky-500" /> Hostel Dashboard
-          </h2>
+    <div className="space-y-6 animate-in fade-in">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200/60 dark:border-slate-800 bg-gradient-to-r from-sky-50/70 to-white dark:from-slate-900 dark:to-slate-900 px-4 py-2.5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-color)] text-white shadow-sm">
+            <Home className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+              Hostel Dashboard
+            </h1>
+          </div>
         </div>
       </div>
 
@@ -475,184 +480,135 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
       ) : (
         <>
           {/* TOP 8 EXECUTIVE KPI METRICS GRID */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {/* Card 1: Total Hostels */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                  Total Hostels
-                </span>
-                <div className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600">
-                  <Building2 className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Total Hostels</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{totalHostels}</p>
+                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 truncate">Active</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-slate-900 dark:text-white font-mono">
-                  {totalHostels}
-                </p>
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded-md flex items-center gap-0.5">
-                  <TrendingUp className="w-3 h-3" /> Active
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-[var(--primary-color)] border border-sky-200/70 dark:border-sky-800">
+                <Building2 className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 2: Total Bed Capacity */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                  Total Capacity
-                </span>
-                <div className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600">
-                  <Bed className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Total Capacity</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">{totalCapacity} Beds</p>
+                  <span className="text-[10px] font-semibold text-slate-400 truncate">Max Cap</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-sky-600 dark:text-sky-400 font-mono">
-                  {totalCapacity} Beds
-                </p>
-                <span className="text-[10px] font-semibold text-slate-400">
-                  Max Cap
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/60 text-[var(--primary-color)] border border-sky-200/70 dark:border-sky-800">
+                <Bed className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 3: Occupancy Rate */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                  Occupancy Rate
-                </span>
-                <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600">
-                  <PieChart className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Occupancy Rate</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{occupancyPercentage}%</p>
+                  <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 truncate">Optimal</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono">
-                  {occupancyPercentage}%
-                </p>
-                <span className="text-[10px] font-bold text-sky-600 bg-sky-50 dark:bg-sky-950/60 px-1.5 py-0.5 rounded-md">
-                  Optimal
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/70 dark:border-indigo-800">
+                <PieChart className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 4: Occupied Beds */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  Occupied Beds
-                </span>
-                <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600">
-                  <Users className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Occupied Beds</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{occupiedBeds}</p>
+                  <span className="text-[10px] font-semibold text-slate-400 truncate">Assigned</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-amber-600 dark:text-amber-400 font-mono">
-                  {occupiedBeds}
-                </p>
-                <span className="text-[10px] font-semibold text-slate-400">
-                  Assigned
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200/70 dark:border-amber-800">
+                <Users className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 5: Available Vacant Beds */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Vacant Beds
-                </span>
-                <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600">
-                  <Home className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Vacant Beds</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{vacantBeds}</p>
+                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 truncate">Available</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                  {vacantBeds}
-                </p>
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded-md">
-                  Available
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800">
+                <Home className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 6: Enrolled Hostellers */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400">
-                  Hostellers
-                </span>
-                <div className="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600">
-                  <Users className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Hostellers</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{enrolledHostellers}</p>
+                  <span className="text-[10px] font-semibold text-slate-400 truncate">Students</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-purple-600 dark:text-purple-400 font-mono">
-                  {enrolledHostellers}
-                </p>
-                <span className="text-[10px] font-semibold text-slate-400">
-                  Students
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border border-purple-200/70 dark:border-purple-800">
+                <Users className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 7: Dynamic Hostel Fee Revenue & Collections */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Hostel Revenue
-                </span>
-                <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600">
-                  <IndianRupee className="w-4 h-4" />
+            <div
+              className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm"
+              title={`Collected: ${formatCurrency(dynamicHostelRevenue.totalCollected)} • Due Balance: ${formatCurrency(dynamicHostelRevenue.totalPendingDues)}`}
+            >
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Hostel Revenue</p>
+                <div className="mt-0.5 flex items-baseline gap-2 min-w-0">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">
+                    {formatCurrency(dynamicHostelRevenue.totalCollected)}
+                  </p>
+                  <span className="text-[10px] font-semibold text-rose-500 truncate">
+                    Due: {formatCurrency(dynamicHostelRevenue.totalPendingDues)}
+                  </span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
-                  {formatCurrency(dynamicHostelRevenue.totalCollected)}
-                </p>
-                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded-md">
-                  Collected
-                </span>
-              </div>
-              <div className="text-[10px] text-slate-500 flex justify-between font-medium pt-0.5 border-t border-slate-100 dark:border-slate-800">
-                <span>Due Balance:</span>
-                <span className="font-mono text-rose-500 font-bold">
-                  {formatCurrency(dynamicHostelRevenue.totalPendingDues)}
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800">
+                <IndianRupee className="h-4 w-4" />
               </div>
             </div>
 
             {/* Card 8: Active Wardens */}
-            <div className="glass-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-2 shadow-sm hover:shadow-md transition-all">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                  Active Wardens
-                </span>
-                <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600">
-                  <Shield className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-[var(--primary-color)] hover:shadow-sm">
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Active Wardens</p>
+                <div className="mt-0.5 flex items-baseline gap-2">
+                  <p className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">{activeWardensCount}</p>
+                  <span className="text-[10px] font-semibold text-slate-400 truncate">Supervising</span>
                 </div>
               </div>
-              <div className="flex items-baseline justify-between">
-                <p className="text-2xl font-black text-rose-600 dark:text-rose-400 font-mono">
-                  {activeWardensCount}
-                </p>
-                <span className="text-[10px] font-bold text-slate-500">
-                  Supervising
-                </span>
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200/70 dark:border-rose-800">
+                <Shield className="h-4 w-4" />
               </div>
             </div>
           </div>
 
           {/* OCCUPANCY BREAKDOWN & PROGRESS BAR */}
-          <div className="glass-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <PieChart className="w-5 h-5 text-sky-600" />
-                <span className="font-extrabold text-xs text-slate-900 dark:text-white uppercase tracking-wider">
-                  Overall Hostel Bed Occupancy
-                </span>
-              </div>
-              <span className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">
+          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <PieChart className="w-4 h-4 text-[var(--primary-color)]" />
+                Overall Hostel Bed Occupancy
+              </h3>
+              <span className="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400">
                 {occupiedBeds} Occupied / {vacantBeds} Vacant ({totalCapacity}{" "}
                 Total Capacity)
               </span>
@@ -690,10 +646,10 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
           </div>
 
           {/* HOSTEL BLOCK OVERVIEW */}
-          <div className="glass-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-5 shadow-sm">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-sky-500" /> Hostel Block
+          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4 shadow-xs">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[var(--primary-color)]" /> Hostel Block
                 Overview
               </h3>
               {!isWarden && (
@@ -836,7 +792,7 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
                   return (
                     <div
                       key={b.hostelId}
-                      className="p-4 rounded-2xl bg-slate-50/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3 shadow-xs hover:border-sky-300 dark:hover:border-sky-700 transition-all"
+                      className="p-4 rounded-xl bg-slate-50/60 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3 shadow-xs hover:border-[var(--primary-color)] transition"
                     >
                       <div className="flex justify-between items-center border-b border-slate-200/80 dark:border-slate-700 pb-2.5">
                         <div>
@@ -922,7 +878,7 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
 
             {/* Neat Table/Card Footer with Integrated Pagination */}
             {displayBlocks.length > blocksPerPage && (
-              <div className="px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 rounded-b-3xl -mx-6 -mb-6 mt-4">
+              <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 rounded-b-xl -mx-4 -mb-4 mt-4">
                 <Pagination
                   currentPage={blockPage}
                   totalItems={displayBlocks.length}
@@ -936,10 +892,10 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
           </div>
 
           {/* DYNAMIC HOSTEL FEE COLLECTIONS & DUE BALANCE REGISTER */}
-          <div className="glass-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4 shadow-xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
-                <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <IndianRupee className="w-4 h-4 text-emerald-500" /> Hosteller
                   Fee Payment & Due Balance Register
                 </h3>
@@ -1043,17 +999,17 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
           {/* RECENT ACTIVITY SUMMARY TABLES */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Recent Bed Allocations Card */}
-            <div className="glass-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-                <span className="font-extrabold text-xs text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+            <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-xs">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Recent
                   Bed Allocations
-                </span>
+                </h3>
                 <button
                   onClick={() =>
                     onNavigate && onNavigate("hostel-student-hostel")
                   }
-                  className="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[var(--primary-color)] hover:underline cursor-pointer"
                 >
                   View All
                 </button>
@@ -1068,7 +1024,7 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
                   validAllocations.slice(0, 3).map((a, idx) => (
                     <div
                       key={`alloc-${a.allocationId || idx}`}
-                      className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-2xl flex items-center justify-between text-xs border border-slate-200/70 dark:border-slate-700/70"
+                      className="p-3 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl flex items-center justify-between text-xs border border-slate-200/70 dark:border-slate-700/70"
                     >
                       <div>
                         <span className="font-bold text-slate-900 dark:text-white block">
@@ -1098,17 +1054,17 @@ export const HostelDashboardView: React.FC<HostelDashboardViewProps> = ({
             </div>
 
             {/* Pending Outpass Requests Card */}
-            <div className="glass-card p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-                <span className="font-extrabold text-xs text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+            <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 shadow-xs">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 text-amber-500" /> Active
                   Outpass & Leave Requests
-                </span>
+                </h3>
                 <button
                   onClick={() =>
                     onNavigate && onNavigate("hostel-student-hostel")
                   }
-                  className="text-[11px] font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[var(--primary-color)] hover:underline cursor-pointer"
                 >
                   View All
                 </button>

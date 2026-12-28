@@ -279,12 +279,11 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
               key={c.label}
               type="button"
               onClick={() => onNavigateTab?.(c.tab)}
-              className="flex items-center justify-between gap-2 rounded-2xl border bg-white px-4 py-3 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md cursor-pointer min-w-0"
-              style={{ borderColor: `color-mix(in srgb, ${accent} 22%, #e2e8f0)` }}
+              className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--primary-color)] cursor-pointer min-w-0"
             >
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 truncate">{c.label}</p>
-                <p className="mt-0.5 text-xl font-extrabold text-slate-900 leading-tight">{c.value}</p>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">{c.label}</p>
+                <p className="mt-0.5 text-xl font-extrabold text-slate-900 dark:text-white leading-tight">{c.value}</p>
               </div>
               <div
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
@@ -320,17 +319,17 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
         />
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-900">Scheduled Doctor Appointments ({appointments.length})</h3>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">Scheduled Doctor Appointments ({appointments.length})</h3>
         </div>
         {appointments.length === 0 ? (
-          <div className="text-xs text-slate-400">No upcoming doctor appointments scheduled.</div>
+          <div className="text-xs text-slate-400 dark:text-slate-500">No upcoming doctor appointments scheduled.</div>
         ) : (
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 text-xs">
             {appointments.map((a) => (
-              <div key={a.id} className="rounded-xl border border-[var(--primary-color)]/15 bg-[var(--primary-color)]/5 p-3 space-y-1.5">
-                <div className="flex items-center justify-between gap-2 font-semibold text-slate-900">
+              <div key={a.id} className="rounded-xl border border-[var(--primary-color)]/15 dark:border-slate-700 bg-[var(--primary-color)]/5 dark:bg-slate-800/60 p-3 space-y-1.5">
+                <div className="flex items-center justify-between gap-2 font-semibold text-slate-900 dark:text-white">
                   <span className="truncate">{a.personName} ({a.personType})</span>
                   <div className="flex items-center gap-1 shrink-0">
                     {a.meetingMode && (
@@ -341,9 +340,9 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
                     <span className="rounded-full bg-[var(--primary-color)]/10 px-2 py-0.5 text-[10px] text-[var(--primary-color)]">{a.status}</span>
                   </div>
                 </div>
-                <div className="text-slate-600">Doctor: <strong>{a.assignedDoctor || 'Doctor'}</strong></div>
-                <div className="text-slate-600">{new Date(a.scheduledDate).toLocaleString()}</div>
-                {a.reason && <div className="text-slate-500">{a.reason}</div>}
+                <div className="text-slate-600 dark:text-slate-300">Doctor: <strong className="dark:text-white">{a.assignedDoctor || 'Doctor'}</strong></div>
+                <div className="text-slate-600 dark:text-slate-300">{new Date(a.scheduledDate).toLocaleString()}</div>
+                {a.reason && <div className="text-slate-500 dark:text-slate-400">{a.reason}</div>}
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {a.onlineMeetingUrl && (
                     <a
@@ -369,7 +368,7 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
                       addToast('success', 'Appointment marked completed.');
                       loadDashboard();
                     }}
-                    className="rounded-lg border border-[var(--primary-color)]/30 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[var(--primary-color)] hover:bg-[var(--primary-color)]/5 cursor-pointer"
+                    className="rounded-lg border border-[var(--primary-color)]/30 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-[var(--primary-color)] hover:bg-[var(--primary-color)]/5 dark:hover:bg-slate-700 cursor-pointer"
                   >
                     Mark Completed
                   </button>
@@ -380,7 +379,7 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
                       addToast('info', 'Appointment cancelled.');
                       loadDashboard();
                     }}
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                    className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -392,21 +391,21 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
       </div>
 
       {rxTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
           <form
             data-skip-global-validation="true"
             noValidate
             onSubmit={handleSaveAppointmentRx}
-            className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl space-y-3 text-xs"
+            className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-3 text-xs"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-              <h3 className="text-base font-bold text-slate-900">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
                 Write / Upload Prescription — {rxTarget.personName} ({rxTarget.personType})
               </h3>
-              <button type="button" onClick={() => setRxTarget(null)} className="text-slate-400 hover:text-slate-600 cursor-pointer"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setRxTarget(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"><X className="h-5 w-5" /></button>
             </div>
             {rxFormError && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+              <div className="rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/60 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300">
                 {rxFormError}
               </div>
             )}
@@ -421,17 +420,17 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
                     setRxForm({ ...rxForm, doctorName: val });
                     if (rxFormError && val.trim()) setRxFormError('');
                   }}
-                  className={fieldClass(Boolean(rxFormError && !rxForm.doctorName.trim()), 'w-full rounded-xl border p-2 focus:outline-none')}
+                  className={fieldClass(Boolean(rxFormError && !rxForm.doctorName.trim()), 'w-full rounded-xl border p-2 focus:outline-none dark:bg-slate-800 dark:text-white dark:placeholder-slate-400')}
                 />
                 {rxFormError && !rxForm.doctorName.trim() && (
-                  <p className="mt-1 text-[11px] font-medium text-red-600">Enter doctor name.</p>
+                  <p className="mt-1 text-[11px] font-medium text-red-600 dark:text-red-400">Enter doctor name.</p>
                 )}
               </div>
               <input
                 placeholder="Medical Reg. No (optional)"
                 value={rxForm.doctorRegistrationNo}
                 onChange={(e) => setRxForm({ ...rxForm, doctorRegistrationNo: e.target.value })}
-                className={fieldClass(false, 'w-full rounded-xl border p-2 focus:outline-none')}
+                className={fieldClass(false, 'w-full rounded-xl border p-2 focus:outline-none dark:bg-slate-800 dark:text-white dark:placeholder-slate-400')}
               />
             </div>
             <textarea
@@ -439,42 +438,42 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
               rows={2}
               value={rxForm.diagnosis}
               onChange={(e) => setRxForm({ ...rxForm, diagnosis: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 p-2"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 p-2"
             />
             <div className="grid grid-cols-2 gap-2">
               <input
                 placeholder="Medicine Name"
                 value={rxForm.medicineName}
                 onChange={(e) => setRxForm({ ...rxForm, medicineName: e.target.value })}
-                className="rounded-lg border border-slate-200 p-2"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 p-2"
               />
               <input
                 placeholder="Dosage (e.g. 250mg)"
                 value={rxForm.dosage}
                 onChange={(e) => setRxForm({ ...rxForm, dosage: e.target.value })}
-                className="rounded-lg border border-slate-200 p-2"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 p-2"
               />
               <input
                 placeholder="Frequency (e.g. Twice Daily)"
                 value={rxForm.frequency}
                 onChange={(e) => setRxForm({ ...rxForm, frequency: e.target.value })}
-                className="rounded-lg border border-slate-200 p-2"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 p-2"
               />
               <input
                 placeholder="Duration (e.g. 5 Days)"
                 value={rxForm.duration}
                 onChange={(e) => setRxForm({ ...rxForm, duration: e.target.value })}
-                className="rounded-lg border border-slate-200 p-2"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 p-2"
               />
             </div>
             <input
               placeholder="Instructions (e.g. After meals)"
               value={rxForm.instructions}
               onChange={(e) => setRxForm({ ...rxForm, instructions: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 p-2"
+              className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 p-2"
             />
-            <label className="flex items-center gap-2 rounded-lg border border-dashed border-slate-300 p-2.5 cursor-pointer">
-              <Upload className="h-4 w-4 text-sky-600" />
+            <label className="flex items-center gap-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 p-2.5 cursor-pointer">
+              <Upload className="h-4 w-4 text-sky-600 dark:text-sky-400" />
               <span>{rxFile ? rxFile.name : 'Upload signed PDF / Image prescription (optional)'}</span>
               <input
                 type="file"
@@ -483,7 +482,7 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
                 onChange={(e) => setRxFile(e.target.files?.[0] || null)}
               />
             </label>
-            <label className="flex items-center gap-2 text-slate-700 font-medium">
+            <label className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium">
               <input
                 type="checkbox"
                 checked={rxForm.markCompleted}
@@ -495,7 +494,7 @@ export const HealthDashboardView: React.FC<{ onNavigateTab?: (tab: string) => vo
               <button
                 type="button"
                 onClick={() => setRxTarget(null)}
-                className="rounded-lg border border-slate-200 px-4 py-2 font-semibold text-slate-600 cursor-pointer"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2 font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
                 Cancel
               </button>
