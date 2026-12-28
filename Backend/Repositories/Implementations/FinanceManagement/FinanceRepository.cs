@@ -276,6 +276,16 @@ public class FinanceRepository : IFinanceRepository
             }
         }
 
+        if (!string.IsNullOrWhiteSpace(payment.ReceiptNo))
+        {
+            var existingByReceipt = await _context.FeePayments
+                .FirstOrDefaultAsync(p => p.ReceiptNo == payment.ReceiptNo);
+            if (existingByReceipt != null)
+            {
+                return existingByReceipt;
+            }
+        }
+
         if (!string.IsNullOrEmpty(payment.StudentId) && int.TryParse(payment.StudentId, out int rawId))
         {
             bool existsInStudents = await _context.Students.AnyAsync(s => s.StudentId == rawId);

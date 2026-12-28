@@ -358,7 +358,7 @@ export const MODULE_PERMISSION_PREFIXES: Record<string, string[]> = {
   "academic-class": ["academics.classes."],
   subjects: ["academics.subjects."],
   curriculum: ["academics.curriculum."],
-  attendance: ["attendance."],
+  attendance: ["attendance.student."],
   timetable: ["academics.timetable."],
   examination: [
     "examination.setup.",

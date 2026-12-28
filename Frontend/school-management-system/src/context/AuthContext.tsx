@@ -4,7 +4,7 @@ import { loginApi, sendOtpApi, verifyOtpApi, resetPasswordWithOtpApi, changePass
 import { fetchUserProfileApi, getLocalUserProfile, saveLocalUserProfile, getActiveUserKey } from '../api/profile';
 import { DEFAULT_USER_AVATAR } from '../utils/mediaUtils';
 import { fetchBranchesApi, fetchAcademicYearsApi } from '../api/settings';
-import { setActiveBranchHeader, setActiveAcademicYearHeader, cancelPendingRequests } from '../api/client';
+import { apiClient, setActiveBranchHeader, setActiveAcademicYearHeader, cancelPendingRequests } from '../api/client';
 import { readFiltersFromUrl, clearFilterParamsFromUrl } from '../hooks/useGlobalFilters';
 import { setActiveTenantIdentifier, clearActiveTenantIdentifier } from '../utils/subdomain';
 import { fetchMyPermissionsApi, EffectiveDataScope, MyPermissionsResponse } from '../api/rbac';
@@ -294,6 +294,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [permissionsLoaded, setPermissionsLoaded] = useState<boolean>(false);
   const [permissionsFallback, setPermissionsFallback] = useState<boolean>(false);
   const [branchMap, setBranchMap] = useState<Record<string, number>>({});
+  const [branchIdToName, setBranchIdToName] = useState<Record<number, string>>({});
   const isHandlingExpiryRef = React.useRef(false);
   const lastPermSyncRef = React.useRef<number>(0);
 
@@ -328,21 +329,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         .then((res: any) => {
           const list = Array.isArray(res?.data) ? res.data : (Array.isArray(res?.items) ? res.items : (Array.isArray(res) ? res : []));
           const nextMap: Record<string, number> = {};
+          const nextIdMap: Record<number, string> = {};
           for (const b of list) {
             const id = Number(b?.branchId ?? b?.id);
             if (!isNaN(id) && id > 0) {
+              const displayName = String(b?.branchName || b?.name || '').trim();
+              if (displayName && b?.status !== 'Inactive') nextIdMap[id] = displayName;
               if (b?.branchName) nextMap[String(b.branchName).trim().toLowerCase()] = id;
               if (b?.name) nextMap[String(b.name).trim().toLowerCase()] = id;
               if (b?.branchCode) nextMap[String(b.branchCode).trim().toLowerCase()] = id;
             }
           }
           setBranchMap(nextMap);
+          setBranchIdToName(nextIdMap);
         })
         .catch(() => {});
     } else {
       setRbacPayload(null);
       setPermissionsLoaded(false);
       setBranchMap({});
+      setBranchIdToName({});
     }
   }, [token, user?.id, refreshPermissions]);
 
@@ -386,14 +392,43 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return typeof mapped === 'number' && mapped > 0 ? mapped : null;
   }, [selectedBranch, branchMap]);
 
+  // Auto-switch branch-scoped users to their first active authorized branch if active branch is outside allowedBranchIds
+  useEffect(() => {
+    if (!token || !user || !permissionsLoaded || !rbacPayload) return;
+    if (rbacPayload.isSuperAdmin || rbacPayload.dataScope?.allBranches) return;
+    const allowedIds = rbacPayload.dataScope?.allowedBranchIds || [];
+    if (allowedIds.length === 0 || Object.keys(branchIdToName).length === 0) return;
+    if (selectedBranchId !== null && allowedIds.includes(selectedBranchId)) return;
+
+    const firstAllowedId = allowedIds.find((id) => Boolean(branchIdToName[id]));
+    if (!firstAllowedId) return;
+    const targetBranch = branchIdToName[firstAllowedId];
+    if (targetBranch && targetBranch !== selectedBranch) {
+      setSelectedBranchState(targetBranch);
+      setActiveBranchHeader(targetBranch);
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('branch', targetBranch);
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+  }, [token, user?.id, permissionsLoaded, rbacPayload, selectedBranchId, selectedBranch, branchIdToName]);
+
   const dynamicPermissions = React.useMemo(() => {
     if (!rbacPayload || !permissionsLoaded) return [];
     const rawBranch = (selectedBranch || '').trim();
     const isBranchSpecified = Boolean(rawBranch) && rawBranch.toLowerCase() !== 'all' && rawBranch.toLowerCase() !== 'all branches';
+    const allowedIds = rbacPayload.dataScope?.allowedBranchIds || [];
+    const restrictedIds = rbacPayload.dataScope?.restrictedBranchIds || [];
+    const hasBranchDirectory = Object.keys(branchIdToName).length > 0;
+    const activeAllowedIds = hasBranchDirectory
+      ? allowedIds.filter((id) => Boolean(branchIdToName[id]))
+      : allowedIds;
+    const hasExplicitBranchScope = Boolean(rbacPayload.dataScope?.allBranches) || activeAllowedIds.length > 0 || restrictedIds.length > 0;
 
     if (isBranchSpecified) {
       if (selectedBranchId === null) {
-        if (rbacPayload.dataScope?.allBranches || Object.keys(branchMap).length === 0) {
+        if (rbacPayload.dataScope?.allBranches || !hasExplicitBranchScope || Object.keys(branchMap).length === 0) {
           return rbacPayload.globalPermissions || [];
         }
         return [];
@@ -401,14 +436,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (rbacPayload.branchPermissions?.[selectedBranchId]) {
         return rbacPayload.branchPermissions[selectedBranchId];
       }
-      if (rbacPayload.dataScope?.allBranches || rbacPayload.dataScope?.allowedBranchIds?.includes(selectedBranchId)) {
+      if (rbacPayload.dataScope?.allBranches || allowedIds.includes(selectedBranchId) || !hasExplicitBranchScope) {
         return rbacPayload.globalPermissions || [];
       }
       return [];
     }
 
     return rbacPayload.globalPermissions || [];
-  }, [rbacPayload, permissionsLoaded, selectedBranch, selectedBranchId]);
+  }, [rbacPayload, permissionsLoaded, selectedBranch, selectedBranchId, branchMap, branchIdToName]);
 
   const hasPermission = React.useCallback(
     (permissionCode: string): boolean => {
@@ -458,35 +493,54 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       let currentBranch = urlFilters.branchName || urlFilters.branchId;
       let currentAY = urlFilters.academicYearName || urlFilters.academicYearId;
 
-      // If either filter is missing from URL, query default context from backend API
+      let validBranchNames: string[] = [];
+      let activeBranches: any[] = [];
+      try {
+        const res: any = await fetchBranchesApi();
+        const branchList = (res?.success && Array.isArray(res.data)) ? res.data : (Array.isArray(res) ? res : []);
+        activeBranches = branchList.filter((b: any) => b && b.status !== 'Inactive');
+        validBranchNames = activeBranches
+          .map((b: any) => typeof b === 'string' ? b : (b.name || b.branchName))
+          .filter(Boolean);
+
+        if (currentBranch && activeBranches.length > 0) {
+          const cur = String(currentBranch).trim().toLowerCase();
+          const isAll = cur === 'all' || cur === 'all branches';
+          const matchesActive = activeBranches.some((b: any) => {
+            const name = String(typeof b === 'string' ? b : (b.name || b.branchName || '')).trim().toLowerCase();
+            const code = String(b?.branchCode || '').trim().toLowerCase();
+            const id = String(b?.branchId ?? b?.id ?? '').trim();
+            return (name && name === cur) || (code && code === cur) || (id && id === cur);
+          });
+          if (!isAll && !matchesActive) currentBranch = '';
+        }
+      } catch {}
+
       if (!currentBranch || !currentAY) {
         try {
-          const defRes = await fetch('/api/user/default-context');
-          if (defRes.ok) {
-            const defJson = await defRes.json();
-            const defData = defJson?.data || defJson;
-            if (defData) {
-              if (!currentBranch) currentBranch = defData.defaultBranchName || defData.defaultBranchId;
-              if (!currentAY) currentAY = defData.activeAcademicYearName || defData.activeAcademicYearId;
-            }
+          const defJson: any = await apiClient('/api/user/default-context', { method: 'GET' });
+          const defData = defJson?.data || defJson;
+          if (defData) {
+            if (!currentBranch) currentBranch = defData.defaultBranchName || defData.defaultBranchId;
+            if (!currentAY) currentAY = defData.activeAcademicYearName || defData.activeAcademicYearId;
           }
         } catch {}
       }
 
-      // Fallback to branches API if still missing
-      if (!currentBranch) {
-        try {
-          const res: any = await fetchBranchesApi();
-          const branchList = (res?.success && Array.isArray(res.data)) ? res.data : (Array.isArray(res) ? res : []);
-          const validBranchNames = branchList
-            .filter((b: any) => b && b.status !== 'Inactive')
-            .map((b: any) => typeof b === 'string' ? b : (b.name || b.branchName))
-            .filter(Boolean);
+      if (currentBranch && activeBranches.length > 0) {
+        const cur = String(currentBranch).trim().toLowerCase();
+        const isAll = cur === 'all' || cur === 'all branches';
+        const matchesActive = activeBranches.some((b: any) => {
+          const name = String(typeof b === 'string' ? b : (b.name || b.branchName || '')).trim().toLowerCase();
+          const code = String(b?.branchCode || '').trim().toLowerCase();
+          const id = String(b?.branchId ?? b?.id ?? '').trim();
+          return (name && name === cur) || (code && code === cur) || (id && id === cur);
+        });
+        if (!isAll && !matchesActive) currentBranch = '';
+      }
 
-          if (validBranchNames.length > 0) {
-            currentBranch = validBranchNames[0];
-          }
-        } catch {}
+      if (!currentBranch && validBranchNames.length > 0) {
+        currentBranch = validBranchNames[0];
       }
 
       // Fallback to academic-years API if still missing

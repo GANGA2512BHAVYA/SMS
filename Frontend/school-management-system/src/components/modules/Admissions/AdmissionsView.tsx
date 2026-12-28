@@ -594,8 +594,9 @@ export const AdmissionsView: React.FC<AdmissionsViewProps> = ({
 
       if (addFeePayment) {
         addFeePayment(paymentPayload);
+      } else {
+        await FinanceAPI.createFeePaymentApi(paymentPayload).catch(() => {});
       }
-      await FinanceAPI.createFeePaymentApi(paymentPayload).catch(() => {});
 
       if (updateAdmission) {
         await updateAdmission(app.id, {
@@ -3516,8 +3517,9 @@ export const AdmissionsView: React.FC<AdmissionsViewProps> = ({
               try {
                 if (addFeePayment) {
                   addFeePayment(paymentPayload);
+                } else {
+                  FinanceAPI.createFeePaymentApi(paymentPayload).catch(() => {});
                 }
-                FinanceAPI.createFeePaymentApi(paymentPayload).catch(() => {});
                 if (typeof window !== "undefined") {
                   window.dispatchEvent(new CustomEvent("finance_data_updated"));
                 }
@@ -3688,8 +3690,9 @@ export const AdmissionsView: React.FC<AdmissionsViewProps> = ({
             try {
               if (addFeePayment) {
                 addFeePayment(paymentPayload);
+              } else {
+                FinanceAPI.createFeePaymentApi(paymentPayload).catch(() => {});
               }
-              FinanceAPI.createFeePaymentApi(paymentPayload).catch(() => {});
               if (typeof window !== "undefined") {
                 window.dispatchEvent(new CustomEvent("finance_data_updated"));
               }
