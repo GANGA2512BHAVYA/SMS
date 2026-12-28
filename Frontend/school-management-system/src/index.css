@@ -794,6 +794,13 @@ table thead tr {
     padding: 0 !important;
   }
 
+  .dashboard-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+
   .fixed.inset-0 {
     position: static !important;
     padding: 0 !important;
@@ -1271,4 +1278,30 @@ input::-ms-clear {
 
 .pulse-primary {
   animation: pulsePrimaryGlow 2.4s infinite cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 7. Landing-style full-container scroll reveal for Dashboard cards */
+.dashboard-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  pointer-events: none;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.dashboard-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
 }

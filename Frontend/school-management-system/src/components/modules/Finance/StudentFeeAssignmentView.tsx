@@ -635,7 +635,20 @@ export const StudentFeeAssignmentView: React.FC = () => {
 
       {/* Filter & Bulk Control Bar */}
       <div className="relative z-20 glass-card p-3.5 sm:p-4 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 border border-[var(--primary-color)]/30 dark:border-[var(--primary-color)]/40">
-        <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto text-xs">
+        {/* Search */}
+        <div className="w-full lg:flex-1 lg:max-w-md min-w-[200px]">
+          <ValidatedSearchInput
+            value={query}
+            onChange={setQuery}
+            onErrorChange={setSearchError}
+            placeholder="Search student or adm no..."
+            maxLength={30}
+            ariaLabel="Search student or admission number"
+          />
+        </div>
+
+        {/* Filters & Bulk Action (Right Side) */}
+        <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto lg:justify-end shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 dark:border-slate-800 text-xs">
           <div>
             <select
               value={selectedClass}
@@ -669,20 +682,6 @@ export const StudentFeeAssignmentView: React.FC = () => {
             </select>
           </div>
 
-          <div className="w-56 min-w-[200px]">
-            <ValidatedSearchInput
-              value={query}
-              onChange={setQuery}
-              onErrorChange={setSearchError}
-              placeholder="Search student or adm no..."
-              maxLength={30}
-              ariaLabel="Search student or admission number"
-            />
-          </div>
-        </div>
-
-        {/* Bulk Action */}
-        <div className="flex items-center gap-3 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100 dark:border-slate-800">
           <button
             onClick={handleBulkAssign}
             disabled={selectedStudentIds.length === 0}

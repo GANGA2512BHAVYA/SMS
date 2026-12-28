@@ -938,19 +938,17 @@ export const FinanceHostelConfigView: React.FC = () => {
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
-          <ExportButton
-            data={exportData}
-            filename="hostel_fee_configurations"
-            label="Download"
-            className="px-3 py-2 rounded-xl border text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50"
-          />
+        <div className="flex items-center gap-3 self-start sm:self-auto">
           <button
             onClick={() => handleOpenAdd()}
-            className="h-[38px] px-3.5 py-2 rounded-xl bg-[var(--primary-color)] hover:opacity-90 text-white font-bold text-xs shadow-md shadow-[var(--primary-color)]/20 flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[var(--primary-color)] hover:opacity-90 text-white text-xs font-bold shadow-md shadow-[var(--primary-color)]/20 flex items-center gap-2 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add Hostel Fee
           </button>
+          <ExportButton
+            data={exportData}
+            filename="hostel_fee_configurations"
+          />
         </div>
       </div>
 

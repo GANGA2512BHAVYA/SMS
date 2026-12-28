@@ -26,6 +26,7 @@ import { EmployeesByDepartmentChart } from './EmployeesByDepartmentChart';
 import { SpeedometerAttendanceCard } from './SpeedometerAttendanceCard';
 import { PendingApprovalsCard } from './PendingApprovalsCard';
 import { AnimatedCounter } from '../../common/AnimatedCounter';
+import { DashboardReveal } from '../../common/DashboardReveal';
 
 interface DashboardViewProps {
   onNavigate: (module: string) => void;
@@ -1139,6 +1140,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
   }  return (
     <div className="space-y-3 sm:space-y-3.5 animate-in fade-in">
       {/* Welcome Banner with School Illustration (Left Middle Aligned Greeting) */}
+      <DashboardReveal innerClassName="">
       <div className="relative flex items-center justify-between text-slate-900 dark:text-white -mt-1 sm:-mt-2 mb-0.5 min-h-[48px] sm:min-h-[54px]">
         {/* Left side: Greeting (Left-aligned, vertically middle centered) */}
         <div className="relative z-10 flex items-center gap-2 flex-wrap text-left">
@@ -1253,6 +1255,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </svg>
         </div>
       </div>
+      </DashboardReveal>
 
       {!hasSelectedBranch && branchesLoaded && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 text-sky-900 dark:text-sky-200 text-xs">
@@ -1310,112 +1313,137 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {/* Total Students */}
-        <div onClick={() => onNavigate('students')} className="bg-gradient-to-br from-sky-50/95 via-sky-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-sky-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all">
-          <div className="space-y-0 text-left">
-            <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Total Students</span>
-            <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
-              <AnimatedCounter value={displayTotalStudents} duration={1400} />
-            </p>
+        <DashboardReveal delayMs={0}>
+          <div onClick={() => onNavigate('students')} className="bg-gradient-to-br from-sky-50/95 via-sky-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-sky-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all h-full">
+            <div className="space-y-0 text-left">
+              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Total Students</span>
+              <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
+                <AnimatedCounter value={displayTotalStudents} duration={1400} />
+              </p>
+            </div>
+            <div className="w-9 h-9 rounded-xl bg-[#087bae] text-white shadow-md shadow-sky-500/20 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4 stroke-[2.2]" />
+            </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[#087bae] text-white shadow-md shadow-sky-500/20 flex items-center justify-center shrink-0">
-            <TrendingUp className="w-4 h-4 stroke-[2.2]" />
-          </div>
-        </div>
+        </DashboardReveal>
         
         {/* Total Teaching Staff */}
-        <div onClick={() => onNavigate('staff')} className="bg-gradient-to-br from-emerald-50/95 via-emerald-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-emerald-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all">
-          <div className="space-y-0 text-left">
-            <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Teaching Staff</span>
-            <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
-              <AnimatedCounter value={displayTeachingStaff} duration={1400} />
-            </p>
+        <DashboardReveal delayMs={50}>
+          <div onClick={() => onNavigate('staff')} className="bg-gradient-to-br from-emerald-50/95 via-emerald-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-emerald-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all h-full">
+            <div className="space-y-0 text-left">
+              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Teaching Staff</span>
+              <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
+                <AnimatedCounter value={displayTeachingStaff} duration={1400} />
+              </p>
+            </div>
+            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-500/20 flex items-center justify-center shrink-0">
+              <UserCheck className="w-4 h-4 stroke-[2.2]" />
+            </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-500/20 flex items-center justify-center shrink-0">
-            <UserCheck className="w-4 h-4 stroke-[2.2]" />
-          </div>
-        </div>
+        </DashboardReveal>
 
         {/* Total Non-Teaching Staff */}
-        <div onClick={() => onNavigate('staff-non-teaching')} className="bg-gradient-to-br from-rose-50/95 via-rose-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-rose-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all">
-          <div className="space-y-0 text-left">
-            <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Non-Teaching Staff</span>
-            <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
-              <AnimatedCounter value={displayNonTeachingStaff} duration={1400} />
-            </p>
+        <DashboardReveal delayMs={100}>
+          <div onClick={() => onNavigate('staff-non-teaching')} className="bg-gradient-to-br from-rose-50/95 via-rose-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-rose-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all h-full">
+            <div className="space-y-0 text-left">
+              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Non-Teaching Staff</span>
+              <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
+                <AnimatedCounter value={displayNonTeachingStaff} duration={1400} />
+              </p>
+            </div>
+            <div className="w-9 h-9 rounded-xl bg-rose-500 text-white shadow-md shadow-rose-500/20 flex items-center justify-center shrink-0">
+              <Users className="w-4 h-4 stroke-[2.2]" />
+            </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-rose-500 text-white shadow-md shadow-rose-500/20 flex items-center justify-center shrink-0">
-            <Users className="w-4 h-4 stroke-[2.2]" />
-          </div>
-        </div>
+        </DashboardReveal>
 
         {/* Total Classes */}
-        <div onClick={() => onNavigate('academics')} className="bg-gradient-to-br from-amber-50/95 via-amber-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-amber-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all">
-          <div className="space-y-0 text-left">
-            <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Total Classes</span>
-            <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
-              <AnimatedCounter value={hasSelectedBranch ? (summaryData ? summaryData.totalClasses : academicClasses.filter(isBranchMatch).length) : 0} duration={1400} />
-            </p>
+        <DashboardReveal delayMs={150}>
+          <div onClick={() => onNavigate('academics')} className="bg-gradient-to-br from-amber-50/95 via-amber-50/60 to-white dark:from-slate-900 dark:to-slate-900 border border-amber-100/80 dark:border-slate-800 hover-tilt py-2.5 px-3.5 rounded-xl flex items-center justify-between cursor-pointer group shadow-sm hover:shadow-md transition-all h-full">
+            <div className="space-y-0 text-left">
+              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Total Classes</span>
+              <p className="text-lg sm:text-xl font-extrabold text-[#172334] dark:text-white leading-tight mt-0.5">
+                <AnimatedCounter value={hasSelectedBranch ? (summaryData ? summaryData.totalClasses : academicClasses.filter(isBranchMatch).length) : 0} duration={1400} />
+              </p>
+            </div>
+            <div className="w-9 h-9 rounded-xl bg-amber-500 text-white shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0">
+              <BookOpen className="w-4 h-4 stroke-[2.2]" />
+            </div>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-amber-500 text-white shadow-md shadow-amber-500/20 flex items-center justify-center shrink-0">
-            <BookOpen className="w-4 h-4 stroke-[2.2]" />
-          </div>
-        </div>
+        </DashboardReveal>
       </div>
 
       <div className="space-y-3 sm:space-y-3.5">
         {/* Top Row: Student Attendance, Staff Attendance, Events & Holidays */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5">
           {/* Dynamic Speedometer Student Attendance Card */}
-          <SpeedometerAttendanceCard
-            title="Student Attendance"
-            subtitle="Today's overall student attendance"
-            iconType="students"
-            stats={attendanceStats}
-            onViewDetails={() => onNavigate('attendance')}
-            className="lg:col-span-4 min-h-[350px] lg:h-[355px]"
-          />
+          <DashboardReveal className="lg:col-span-4 min-h-[350px] lg:h-[355px]" delayMs={0}>
+            {(visible) =>
+              visible ? (
+                <SpeedometerAttendanceCard
+                  title="Student Attendance"
+                  subtitle="Today's overall student attendance"
+                  iconType="students"
+                  stats={attendanceStats}
+                  onViewDetails={() => onNavigate('attendance')}
+                  className="min-h-[350px] lg:h-[355px]"
+                />
+              ) : (
+                <div className="min-h-[350px] lg:h-[355px]" />
+              )
+            }
+          </DashboardReveal>
 
           {/* Dynamic Speedometer Staff Attendance Card */}
-          <SpeedometerAttendanceCard
-            title="Staff Attendance"
-            subtitle={`Today's ${staffAttendanceTab.toLowerCase()} staff`}
-            iconType="staff"
-            headerRight={
-              <div
-                className="flex bg-slate-200/50 dark:bg-slate-800/80 p-0.5 rounded-xl border border-white/60 dark:border-white/10 shrink-0 backdrop-blur-md"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <button
-                  type="button"
-                  onClick={() => setStaffAttendanceTab('Teaching')}
-                  className={`px-2.5 py-0.5 text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
-                    staffAttendanceTab === 'Teaching'
-                      ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-                >
-                  Teaching
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStaffAttendanceTab('Non-Teaching')}
-                  className={`px-2.5 py-0.5 text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
-                    staffAttendanceTab === 'Non-Teaching'
-                      ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-                >
-                  Non-Teaching
-                </button>
-              </div>
+          <DashboardReveal className="lg:col-span-4 min-h-[350px] lg:h-[355px]" delayMs={60}>
+            {(visible) =>
+              visible ? (
+                <SpeedometerAttendanceCard
+                  title="Staff Attendance"
+                  subtitle={`Today's ${staffAttendanceTab.toLowerCase()} staff`}
+                  iconType="staff"
+                  headerRight={
+                    <div
+                      className="flex bg-slate-200/50 dark:bg-slate-800/80 p-0.5 rounded-xl border border-white/60 dark:border-white/10 shrink-0 backdrop-blur-md"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setStaffAttendanceTab('Teaching')}
+                        className={`px-2.5 py-0.5 text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
+                          staffAttendanceTab === 'Teaching'
+                            ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-xs'
+                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                        }`}
+                      >
+                        Teaching
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStaffAttendanceTab('Non-Teaching')}
+                        className={`px-2.5 py-0.5 text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
+                          staffAttendanceTab === 'Non-Teaching'
+                            ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-xs'
+                            : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                        }`}
+                      >
+                        Non-Teaching
+                      </button>
+                    </div>
+                  }
+                  stats={activeStaffStats}
+                  onViewDetails={() => onNavigate('staff-attendance')}
+                  className="min-h-[350px] lg:h-[355px]"
+                />
+              ) : (
+                <div className="min-h-[350px] lg:h-[355px]" />
+              )
             }
-            stats={activeStaffStats}
-            onViewDetails={() => onNavigate('staff-attendance')}
-            className="lg:col-span-4 min-h-[350px] lg:h-[355px]"
-          />
+          </DashboardReveal>
 
           {/* Events & Holidays */}
-          <div onClick={() => onNavigate('events')} className="lg:col-span-4 glass-card border-primary-interactive p-4 sm:p-4.5 rounded-2xl cursor-pointer flex flex-col justify-between min-h-[350px] lg:h-[355px] active:scale-[0.99] transition-all">
+          <DashboardReveal className="lg:col-span-4 min-h-[350px] lg:h-[355px]" delayMs={120}>
+          <div onClick={() => onNavigate('events')} className="glass-card border-primary-interactive p-4 sm:p-4.5 rounded-2xl cursor-pointer flex flex-col justify-between min-h-[350px] lg:h-[355px] active:scale-[0.99] transition-all">
             <div className="shrink-0 space-y-0.5 text-left">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0 text-left">
@@ -1467,33 +1495,47 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
               })}
             </div>
           </div>
+          </DashboardReveal>
         </div>
 
         {/* Middle Row: Employees By Department (6 cols) + Pending Approvals (6 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5">
           {/* Employees By Department */}
-          <div className="lg:col-span-6">
-            <EmployeesByDepartmentChart onNavigate={onNavigate} className="h-[280px]" />
-          </div>
+          <DashboardReveal className="lg:col-span-6 h-[280px]" delayMs={0}>
+            {(visible) =>
+              visible ? (
+                <EmployeesByDepartmentChart onNavigate={onNavigate} className="h-[280px]" />
+              ) : (
+                <div className="h-[280px]" />
+              )
+            }
+          </DashboardReveal>
 
           {/* Pending Approvals */}
-          <div className="lg:col-span-6">
-            <PendingApprovalsCard
-              onNavigate={onNavigate}
-              admissionsCount={hasSelectedBranch ? (summaryData ? summaryData.pendingAdmissions : pendingAdmissions.length) : 0}
-              staffCount={hasSelectedBranch ? (((staff || []).filter(s => s.profileStatus === 'Incomplete' && isBranchMatch(s)).length) + pendingStaffRequestsCount) : 0}
-              leavesCount={pendingLeaves.length}
-              feeCount={hasSelectedBranch ? (summaryData?.pendingFeeConcessions ?? 0) : 0}
-              isLibrarian={isLibrarian}
-              className="h-[280px]"
-            />
-          </div>
+          <DashboardReveal className="lg:col-span-6 h-[280px]" delayMs={80}>
+            {(visible) =>
+              visible ? (
+                <PendingApprovalsCard
+                  onNavigate={onNavigate}
+                  admissionsCount={hasSelectedBranch ? (summaryData ? summaryData.pendingAdmissions : pendingAdmissions.length) : 0}
+                  staffCount={hasSelectedBranch ? (((staff || []).filter(s => s.profileStatus === 'Incomplete' && isBranchMatch(s)).length) + pendingStaffRequestsCount) : 0}
+                  leavesCount={pendingLeaves.length}
+                  feeCount={hasSelectedBranch ? (summaryData?.pendingFeeConcessions ?? 0) : 0}
+                  isLibrarian={isLibrarian}
+                  className="h-[280px]"
+                />
+              ) : (
+                <div className="h-[280px]" />
+              )
+            }
+          </DashboardReveal>
         </div>
 
         {/* Bottom Row: Upcoming Examinations (6 cols) and Upcoming Birthdays (6 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5">
           {/* Upcoming Examinations */}
-          <div className="lg:col-span-6 glass-card border-primary-interactive p-4 sm:p-4.5 rounded-2xl flex flex-col justify-between h-[280px]">
+          <DashboardReveal className="lg:col-span-6 h-[280px]" delayMs={0}>
+          <div className="glass-card border-primary-interactive p-4 sm:p-4.5 rounded-2xl flex flex-col justify-between h-[280px]">
             <div className="flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-lg bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -1531,9 +1573,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
               })}
             </div>
           </div>
+          </DashboardReveal>
 
           {/* Upcoming Birthdays */}
-          <div className="lg:col-span-6 glass-card border-primary-interactive p-4 sm:p-4.5 rounded-2xl flex flex-col justify-between h-[280px]">
+          <DashboardReveal className="lg:col-span-6 h-[280px]" delayMs={80}>
+          <div className="glass-card border-primary-interactive p-4 sm:p-4.5 rounded-2xl flex flex-col justify-between h-[280px]">
             <div className="flex items-center gap-2 shrink-0">
               <div className="w-6 h-6 rounded-lg bg-rose-500/12 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                 <Cake className="w-3.5 h-3.5 stroke-[2.2]" />
@@ -1559,10 +1603,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
               ))}
             </div>
           </div>
+          </DashboardReveal>
         </div>
 
         {/* Quick Actions Panel - Placed at the bottom */}
-        <div className="glass-card border-primary-interactive p-3.5 sm:p-4 rounded-2xl flex flex-col gap-2.5 sm:gap-3 animate-in fade-in duration-300">
+        <DashboardReveal innerClassName="">
+        <div className="glass-card border-primary-interactive p-3.5 sm:p-4 rounded-2xl flex flex-col gap-2.5 sm:gap-3">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Quick Actions</h3>
@@ -1633,6 +1679,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
             </button>
           </div>
         </div>
+        </DashboardReveal>
       </div>
     </div>
   );
