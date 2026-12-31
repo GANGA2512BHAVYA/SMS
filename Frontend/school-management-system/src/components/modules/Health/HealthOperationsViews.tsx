@@ -276,6 +276,15 @@ export const HeightWeightMonitoringView: React.FC = () => {
   const [doctors, setDoctors] = useState<DoctorOption[]>([]);
   const [bookingTarget, setBookingTarget] = useState<HealthMeasurement | null>(null);
   const [bookingSaving, setBookingSaving] = useState(false);
+
+  useEffect(() => {
+    if (!bookingTarget) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [bookingTarget]);
   const [bookingErrors, setBookingErrors] = useState<Record<string, string>>({});
   const [bookingForm, setBookingForm] = useState({
     doctorUserId: '',
@@ -605,9 +614,9 @@ export const HeightWeightMonitoringView: React.FC = () => {
       <PaginationBar page={page} pageSize={pageSize} total={total} onPageChange={setPage} />
 
       {bookingTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-          <form data-skip-global-validation="true" noValidate onSubmit={handleBookDoctor} className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl space-y-3 text-xs">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-slate-900/40 p-4">
+          <form data-skip-global-validation="true" noValidate onSubmit={handleBookDoctor} className="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-xl text-xs">
+            <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 pt-4 pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Send to Doctor &amp; Book Appointment</h3>
                 <p className="text-[11px] text-slate-500">
@@ -619,6 +628,7 @@ export const HeightWeightMonitoringView: React.FC = () => {
               </button>
             </div>
 
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3 space-y-3 custom-scrollbar">
             {doctors.length > 0 && (
               <div>
                 <label className="mb-1 block font-semibold text-slate-700">
@@ -742,8 +752,9 @@ export const HeightWeightMonitoringView: React.FC = () => {
             <p className="rounded-lg bg-sky-50 p-2 text-[11px] text-sky-800">
               Booking sends an email &amp; in-app message to both the parent/patient and the concerned doctor, and adds this appointment to both portals.
             </p>
+            </div>
 
-            <div className="flex justify-end gap-2 pt-1">
+            <div className="flex shrink-0 justify-end gap-2 border-t border-slate-100 px-5 py-3">
               <button type="button" onClick={() => setBookingTarget(null)} className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold text-slate-600 cursor-pointer">
                 Cancel
               </button>
