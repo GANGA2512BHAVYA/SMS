@@ -2639,14 +2639,17 @@ public class HealthController : ControllerBase
         };
         _db.InfirmaryParentNotifications.Add(notif);
 
-        _db.SystemNotifications.Add(new SystemNotification
+        if (!string.Equals(type, "DoctorAppointment", StringComparison.OrdinalIgnoreCase))
         {
-            Title = title,
-            Message = message,
-            Type = "Health",
-            IsRead = false,
-            CreatedAt = DateTime.UtcNow
-        });
+            _db.SystemNotifications.Add(new SystemNotification
+            {
+                Title = title,
+                Message = message,
+                Type = "Health",
+                IsRead = false,
+                CreatedAt = DateTime.UtcNow
+            });
+        }
 
         await _db.SaveChangesAsync();
         return notif;
@@ -3399,8 +3402,9 @@ public class HealthController : ControllerBase
         var whenFormatted = scheduledUtc.ToString("dd MMM yyyy, hh:mm tt");
         var msgSummary = $"Doctor Appointment Scheduled for {patientName} with {appt.AssignedDoctor} on {whenFormatted}. Reason: {appt.Reason}.{(isVirtual ? $" Join Virtual Consultation: {meetingUrl}" : "")}";
 
-        // 1. In-app message & notification to Parent (or Staff member)
+        // 1. In-app message & notification to Parent (and Student) or Staff member
         bool parentMessaged = false;
+        bool studentMessaged = false;
         if (!string.IsNullOrWhiteSpace(parentUserIdStr))
         {
             _db.DirectChatMessages.Add(new DirectChatMessage
@@ -3420,6 +3424,20 @@ public class HealthController : ControllerBase
 
         if (dto.PersonType == "Student" && dto.StudentId.HasValue)
         {
+            _db.DirectChatMessages.Add(new DirectChatMessage
+            {
+                SenderId = senderId,
+                SenderName = senderName,
+                SenderRole = senderRole,
+                ReceiverId = $"STU-{dto.StudentId.Value}",
+                ReceiverName = patientName,
+                ReceiverRole = "Student",
+                MessageText = $"[Health & Wellness] {msgSummary}",
+                IsRead = false,
+                CreatedAt = DateTime.UtcNow
+            });
+            studentMessaged = true;
+
             await CreateDeduplicatedNotificationAsync(
                 dto.StudentId.Value,
                 parentUserIdInt,
@@ -3447,7 +3465,18 @@ public class HealthController : ControllerBase
         if (doctorUser == null)
         {
             var dn = appt.AssignedDoctor.ToLowerInvariant();
-            doctorUser = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Role == "Doctor" && u.FullName != null && u.FullName.ToLower().Contains(dn));
+            doctorUser = await _db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Role == "Doctor" && u.FullName != null && u.FullName.ToLower() == dn);
+            if (doctorUser == null)
+            {
+                var doctorMatches = await _db.Users.AsNoTracking()
+                    .Where(u => u.Role == "Doctor" && u.FullName != null && u.FullName.ToLower().Contains(dn))
+                    .Take(2)
+                    .ToListAsync();
+                if (doctorMatches.Count == 1)
+                {
+                    doctorUser = doctorMatches[0];
+                }
+            }
         }
 
         Staff? doctorStaff = null;
@@ -3467,18 +3496,21 @@ public class HealthController : ControllerBase
         bool doctorMessaged = false;
         if (!string.IsNullOrWhiteSpace(doctorReceiverId))
         {
-            _db.DirectChatMessages.Add(new DirectChatMessage
+            if (!string.Equals(doctorReceiverId, parentUserIdStr, StringComparison.OrdinalIgnoreCase))
             {
-                SenderId = senderId,
-                SenderName = senderName,
-                SenderRole = senderRole,
-                ReceiverId = doctorReceiverId,
-                ReceiverName = doctorUser?.FullName ?? appt.AssignedDoctor,
-                ReceiverRole = "Doctor",
-                MessageText = $"[New Appointment #{appt.Id}] {msgSummary}",
-                IsRead = false,
-                CreatedAt = DateTime.UtcNow
-            });
+                _db.DirectChatMessages.Add(new DirectChatMessage
+                {
+                    SenderId = senderId,
+                    SenderName = senderName,
+                    SenderRole = senderRole,
+                    ReceiverId = doctorReceiverId,
+                    ReceiverName = doctorUser?.FullName ?? appt.AssignedDoctor,
+                    ReceiverRole = "Doctor",
+                    MessageText = $"[New Appointment #{appt.Id}] {msgSummary}",
+                    IsRead = false,
+                    CreatedAt = DateTime.UtcNow
+                });
+            }
             doctorMessaged = true;
         }
 
@@ -3546,20 +3578,7 @@ public class HealthController : ControllerBase
             }
         }
 
-        // 3b. Publish Notification Circular for Doctor bell icon
-        _db.Circulars.Add(new Circular
-        {
-            Title = $"Doctor Appointment: {patientName}",
-            Category = "HEALTH",
-            Content = msgSummary,
-            TargetAudience = "Doctor",
-            CreatedDate = scheduledUtc.Date >= DateTime.UtcNow.Date ? scheduledUtc : DateTime.UtcNow,
-            SmsSent = false,
-            EmailSent = doctorEmailSent || parentEmailSent,
-            PushDelivered = true
-        });
-        await _db.SaveChangesAsync();
-
+        // Appointment alerts are delivered via targeted DirectChatMessages, Health notifications, and email — never as a broadcast Circular.
         await LogHealthAuditAsync("HEALTH_APPOINTMENT_BOOK", $"Booked AppointmentId={appt.Id} for {dto.PersonType} ID={dto.StudentId ?? dto.StaffId} with {appt.AssignedDoctor}");
 
         return Ok(new
@@ -3567,6 +3586,7 @@ public class HealthController : ControllerBase
             appointment = appt,
             onlineMeetingUrl = meetingUrl,
             parentMessaged,
+            studentMessaged,
             parentEmailSent,
             doctorMessaged,
             doctorEmailSent
