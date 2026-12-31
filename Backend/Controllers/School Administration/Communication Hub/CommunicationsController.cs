@@ -34,13 +34,6 @@ public class CommunicationsController : ControllerBase
     public async Task<IActionResult> GetAllCirculars()
     {
         var list = await _context.Circulars.AsNoTracking().OrderByDescending(c => c.CreatedDate).ToListAsync();
-
-        // Exclude legacy per-appointment broadcast circulars so individual health appointments are never exposed to everyone
-        list = list.Where(c => !(
-            c.Category != null && c.Category.Equals("HEALTH", StringComparison.OrdinalIgnoreCase) &&
-            c.TargetAudience != null && c.TargetAudience.Equals("Doctor", StringComparison.OrdinalIgnoreCase) &&
-            c.Title != null && c.Title.StartsWith("Doctor Appointment:", StringComparison.OrdinalIgnoreCase)
-        )).ToList();
         
         var dtos = list
             .GroupBy(c => new { Title = (c.Title ?? "").Trim().ToLower(), Date = c.CreatedDate.Date, Target = (c.TargetAudience ?? "").Trim().ToLower() })

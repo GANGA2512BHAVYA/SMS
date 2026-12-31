@@ -332,13 +332,6 @@ public class CommunicationController : ControllerBase
         var allowedClasses = await ResolveStudentAndParentAllowedClassesAsync();
         var list = await query.OrderByDescending(c => c.IsPinned).ThenByDescending(c => c.CreatedDate).ToListAsync();
 
-        // Exclude legacy per-appointment broadcast circulars so individual health appointments are never exposed to everyone
-        list = list.Where(c => !(
-            c.Category != null && c.Category.Equals("HEALTH", StringComparison.OrdinalIgnoreCase) &&
-            c.TargetAudience != null && c.TargetAudience.Equals("Doctor", StringComparison.OrdinalIgnoreCase) &&
-            c.Title != null && c.Title.StartsWith("Doctor Appointment:", StringComparison.OrdinalIgnoreCase)
-        )).ToList();
-
         if (allowedClasses != null)
         {
             list = list.Where(c =>

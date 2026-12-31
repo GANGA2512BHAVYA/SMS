@@ -578,10 +578,6 @@ export const isAnnouncementAudienceMatch = (
   }
 
   if (isStaff) {
-    // Doctor-specific notices should only be visible to doctors (not all staff)
-    if (aud.includes('DOCTOR')) {
-      return role.includes('doctor');
-    }
     // Staff notices are visible to all staff
     if (aud.includes('STAFF') || aud === 'STAFF ONLY') {
       return true;
